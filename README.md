@@ -104,8 +104,6 @@ Read `docs/NOVELTY.md` for the full grilling log, three rejected directions, and
 
 Windows support is best-effort. Commands that need a TTY, a running service, or real network access may return `inconclusive`. Flaky commands get a `flaky` flag and fail the verdict rather than producing a guess. Attribution stops at a hard trial budget and marks its confidence `partial`.
 
-A 105k-star outcome depends on distribution, timing, and luck. This project optimizes for a 60-second demo and a clear verdict. It makes no promise about stars.
-
 ## Development
 
 ```bash
