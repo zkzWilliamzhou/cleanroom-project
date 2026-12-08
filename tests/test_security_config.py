@@ -18,9 +18,9 @@ class SecurityTests(unittest.TestCase):
             self.assertFalse(security.is_secret_name(name), name)
 
     def test_redact_hides_bearer_tokens_and_key_values(self):
-        text = "Authorization: Bearer ghp_abcdefghijklmnopqrstuvwxyz0123456789"
+        text = "Authorization: Bearer ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000"
         out = security.redact(text)
-        self.assertNotIn("ghp_abcdefghijklmnopqrstuvwxyz0123456789", out)
+        self.assertNotIn("ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000", out)
         self.assertIn(security.REDACTED, out)
 
     def test_redact_hides_url_credentials_and_pem_blocks(self):

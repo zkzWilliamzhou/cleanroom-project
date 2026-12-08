@@ -85,7 +85,7 @@ class RedactionOfCommand(unittest.TestCase):
     """Round 6: a secret embedded in the command must not reach any report."""
 
     def test_command_token_is_redacted_in_every_renderer(self):
-        token = "ghp_abcdefghijklmnopqrstuvwxyz0123456789"
+        token = "ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000"
         rep = Report(verdict="clean", command="deploy --token %s" % token,
                      knobs=("env",), notes=())
         renders = [report.render_terminal(rep), report.render_markdown(rep),

@@ -49,10 +49,10 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(t.error)
 
     def test_stderr_is_redacted(self):
-        cmd = f"{sys.executable} -c 'import sys; print(\"Bearer ghp_abcdefghijklmnopqrstuvwxyz0123456789\", file=sys.stderr); sys.exit(1)'"
+        cmd = f"{sys.executable} -c 'import sys; print(\"Bearer ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000\", file=sys.stderr); sys.exit(1)'"
         t = self._run(cmd)
         self.assertFalse(t.passed)
-        self.assertNotIn("ghp_abcdefghijklmnopqrstuvwxyz0123456789", t.stderr_tail)
+        self.assertNotIn("ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000", t.stderr_tail)
 
     def test_shell_flag_uses_explicit_argv(self):
         t = self._run("echo hello | grep hello", extra={"shell": True})

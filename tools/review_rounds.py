@@ -183,7 +183,7 @@ def round2() -> int:
 
     def secret_never_survives():
         leaked = []
-        secrets = ["ghp_abcdefghijklmnopqrstuvwxyz0123456789",
+        secrets = ["ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000",
                    "Bearer abcdefgh1234567890abcdef", "https://u:hunter2@h/x",
                    "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----"]
         for s in secrets:
@@ -424,7 +424,7 @@ def round5() -> int:
 # ---------------------------------------------------------------- round 6
 def round6() -> int:
     r = Round(6, "Secret redaction across every output surface")
-    token = "ghp_abcdefghijklmnopqrstuvwxyz0123456789"
+    token = "ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000"
 
     def shapes():
         cases = [
